@@ -1,0 +1,75 @@
+body {
+    margin: 0;
+    background-color: #0f1014;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 20px 40px;
+    background-color: #191b23;
+}
+
+h1 {
+    color: #e50914;
+}
+
+main {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+input {
+    padding: 14px;
+    width: 280px;
+    border: none;
+    border-radius: 6px;
+}
+
+button {
+    padding: 14px 24px;
+    background-color: #e50914;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 50px auto;
+}
+
+.movie-card {
+    background: #191b23;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-6px);
+}
+
+.movie-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-info {
+    padding: 16px;
+}
+
+.movie-info h3 {
+    margin: 0 0 12px;
+}
+
+.movie-info p {
+    color: #a1a1aa;
+    font-size: 14px;
+}

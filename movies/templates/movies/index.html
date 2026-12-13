@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieProject</title>
+    <link rel="stylesheet" href="{% static 'movies/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>MovieProject</h1>
+    </header>
+
+    <main>
+        <h2>Discover Your Next Favorite Series</h2>
+
+        <form method="GET">
+            <input type="text" name="q"
+                   value="{{ query }}"
+                   placeholder="Search series...">
+            <button type="submit">Search</button>
+        </form>
+
+        <section class="movie-grid">
+
+            {% for item in series %}
+
+                <article class="movie-card">
+
+                    {% if item.show.image %}
+                        <img src="{{ item.show.image.medium }}"
+                             alt="{{ item.show.name }}">
+                    {% endif %}
+
+                    <div class="movie-info">
+                        <h3>{{ item.show.name }}</h3>
+
+                        <p>Rating: {{ item.show.rating.average|default_if_none:"N/A" }}</p>
+
+                        <p>{{ item.show.genres|join:", " }}</p>
+                    </div>
+
+                </article>
+
+            {% empty %}
+                {% if query %}
+                    <p>No series found or API unavailable.</p>
+                {% endif %}
+            {% endfor %}
+
+        </section>
+    </main>
+
+</body>
+</html>
