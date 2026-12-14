@@ -1,0 +1,87 @@
+{% extends "movies/base.html" %}
+
+{% block title %}{{ series.name }} | MovieProject{% endblock %}
+
+{% block content %}
+
+    <h1>{{ series.name }}</h1>
+
+    {% if series.image %}
+        <img src="{{ series.image.medium }}"
+             alt="{{ series.name }}">
+    {% endif %}
+
+    <p>Language: {{ series.language }}</p>
+
+    <p>Rating: {{ series.rating.average|default_if_none:"N/A" }}</p>
+
+    <p>Genres: {{ series.genres|join:", " }}</p>
+
+    <p>{{ series.summary|striptags }}</p>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+    <h2>Top Cast</h2>
+
+<section class="cast-grid">
+
+    {% for actor in cast %}
+
+        <div class="cast-card">
+
+            {% if actor.person.image %}
+                <img src="{{ actor.person.image.medium }}"
+                     alt="{{ actor.person.name }}">
+            {% endif %}
+
+            <h3>{{ actor.person.name }}</h3>
+
+            <p>{{ actor.character.name }}</p>
+
+        </div>
+
+    {% empty %}
+
+        <p>Cast information unavailable.</p>
+
+    {% endfor %}
+
+</section>
+<h2>Seasons & Episodes</h2>
+
+<section class="seasons">
+
+    {% for season_number, episodes in seasons.items %}
+
+        <div class="season-card">
+
+            <button type="button" class="season-toggle">
+                Season {{ season_number }}
+                ({{ episodes|length }} Episodes)
+            </button>
+
+            <div class="episode-list" hidden>
+
+                {% for episode in episodes %}
+
+                    <div class="episode-card">
+
+                        <span>Episode {{ episode.number }}</span>
+
+                        <h3>{{ episode.name }}</h3>
+
+                        <p>{{ episode.runtime|default_if_none:"N/A" }} min</p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    {% empty %}
+        <p>Episodes unavailable.</p>
+    {% endfor %}
+
+</section>
+{% endblock %}

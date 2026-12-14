@@ -1,0 +1,51 @@
+{% extends "movies/base.html" %}
+
+{% block title %}Home | MovieProject{% endblock %}
+
+{% block content %}
+
+    <h2>Discover Your Next Favorite Series</h2>
+
+    <form method="GET">
+        <input type="text" name="q"
+               value="{{ query }}"
+               placeholder="Search series...">
+
+        <button type="submit">Search</button>
+    </form>
+
+    <section class="movie-grid">
+
+        {% for item in series %}
+
+            <a href="{% url 'series_detail' item.show.id %}"
+               class="movie-card">
+
+                {% if item.show.image %}
+                    <img src="{{ item.show.image.medium }}"
+                         alt="{{ item.show.name }}">
+                {% endif %}
+
+                <div class="movie-info">
+
+                    <h3>{{ item.show.name }}</h3>
+
+                    <p>Rating: {{ item.show.rating.average|default_if_none:"N/A" }}</p>
+
+                    <p>{{ item.show.genres|join:", " }}</p>
+
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            {% if query %}
+                <p>No series found or API unavailable.</p>
+            {% endif %}
+
+        {% endfor %}
+
+    </section>
+
+{% endblock %}
