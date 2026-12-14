@@ -1,57 +1,51 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MovieProject</title>
-    <link rel="stylesheet" href="{% static 'movies/style.css' %}">
-</head>
-<body>
+{% extends "movies/base.html" %}
 
-    <header>
-        <h1>MovieProject</h1>
-    </header>
+{% block title %}Home | MovieProject{% endblock %}
 
-    <main>
-        <h2>Discover Your Next Favorite Series</h2>
+{% block content %}
 
-        <form method="GET">
-            <input type="text" name="q"
-                   value="{{ query }}"
-                   placeholder="Search series...">
-            <button type="submit">Search</button>
-        </form>
+    <h2>Discover Your Next Favorite Series</h2>
 
-        <section class="movie-grid">
+    <form method="GET">
+        <input type="text" name="q"
+               value="{{ query }}"
+               placeholder="Search series...">
 
-            {% for item in series %}
+        <button type="submit">Search</button>
+    </form>
 
-                <article class="movie-card">
+    <section class="movie-grid">
 
-                    {% if item.show.image %}
-                        <img src="{{ item.show.image.medium }}"
-                             alt="{{ item.show.name }}">
-                    {% endif %}
+        {% for item in series %}
 
-                    <div class="movie-info">
-                        <h3>{{ item.show.name }}</h3>
+            <a href="{% url 'series_detail' item.show.id %}"
+               class="movie-card">
 
-                        <p>Rating: {{ item.show.rating.average|default_if_none:"N/A" }}</p>
-
-                        <p>{{ item.show.genres|join:", " }}</p>
-                    </div>
-
-                </article>
-
-            {% empty %}
-                {% if query %}
-                    <p>No series found or API unavailable.</p>
+                {% if item.show.image %}
+                    <img src="{{ item.show.image.medium }}"
+                         alt="{{ item.show.name }}">
                 {% endif %}
-            {% endfor %}
 
-        </section>
-    </main>
+                <div class="movie-info">
 
-</body>
-</html>
+                    <h3>{{ item.show.name }}</h3>
+
+                    <p>Rating: {{ item.show.rating.average|default_if_none:"N/A" }}</p>
+
+                    <p>{{ item.show.genres|join:", " }}</p>
+
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            {% if query %}
+                <p>No series found or API unavailable.</p>
+            {% endif %}
+
+        {% endfor %}
+
+    </section>
+
+{% endblock %}

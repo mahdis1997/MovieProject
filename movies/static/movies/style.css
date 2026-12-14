@@ -73,3 +73,103 @@ button {
     color: #a1a1aa;
     font-size: 14px;
 }
+.movie-info a {
+    color: white;
+    text-decoration: none;
+}
+
+.movie-info a:hover {
+    color: #e50914;
+}
+header a {
+    color: #e50914;
+    text-decoration: none;
+}
+
+footer {
+    background-color: #191b23;
+    color: #a1a1aa;
+    text-align: center;
+    padding: 24px;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+.cast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.cast-card {
+    background: #191b23;
+    border-radius: 12px;
+    overflow: hidden;
+    padding-bottom: 12px;
+}
+
+.cast-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+.cast-card h3 {
+    font-size: 16px;
+}
+
+.cast-card p {
+    font-size: 14px;
+    color: #a1a1aa;
+}
+.seasons {
+    max-width: 1000px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+.season-card {
+    background: #191b23;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.season-toggle {
+    width: 100%;
+    background: #252833;
+    text-align: left;
+    font-size: 18px;
+    padding: 20px;
+}
+
+.season-toggle:hover {
+    background: #343844;
+}
+
+.episode-card {
+    padding: 20px;
+    border-bottom: 1px solid #30333d;
+}
+
+.episode-card span {
+    color: #e50914;
+    font-size: 13px;
+}
+
+.episode-card h3 {
+    margin: 8px 0;
+}
+
+.episode-card p {
+    color: #a1a1aa;
+}
