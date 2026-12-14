@@ -4,7 +4,8 @@ A Django-based TV series discovery platform powered by the TVmaze API.
 
 ## Screenshot
 
-![Uploading homepage.png…]()
+<img width="1501" height="842" alt="homepage" src="https://github.com/user-attachments/assets/c1a5a9a5-4346-4384-a4e7-7eddf9be3a07" />
+
 
 
 ## Features
